@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -98,7 +98,7 @@ export default function HomeClient() {
 
             <div className="relative z-10 w-full max-w-4xl mx-auto space-y-4 sm:space-y-7 flex flex-col items-center px-2 sm:px-4 backdrop-blur-[2px] sm:backdrop-blur-none bg-[#030614]/40 sm:bg-transparent p-3 sm:p-0 rounded-3xl border border-white/5 sm:border-none">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-950/70 px-3 py-1.5 sm:px-5 sm:py-2 text-[9px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-200 backdrop-blur-md shadow-lg shadow-rose-900/30 hover:border-rose-400/60 transition-colors text-center max-w-[95vw]">
-                <span className="text-amber-400 animate-pulse shrink-0">✨</span>
+                <span className="text-amber-400 animate-pulse shrink-0">âœ¨</span>
                 <span className="truncate">{cms?.hero?.badgeText || "100% VERIFIED INDEPENDENT MODELS & ESCORT DIRECTORY"}</span>
               </div>
 
@@ -231,15 +231,15 @@ export default function HomeClient() {
                             const profileUrl = typeof window !== "undefined" 
                               ? `${window.location.origin}${getProfileUrl(p)}`
                               : `https://mycityqueen.com${getProfileUrl(p)}`;
-                            const rateStr = (p as any).rate || ((p as any).price ? `₹${(p as any).price} / hr` : "");
+                            const rateStr = (p as any).rate || ((p as any).price ? `â‚¹${(p as any).price} / hr` : "");
                             const text = encodeURIComponent(
                               `Hi ${p.name},\n` +
                               `I want to book your escort service on MyCityQueen.\n\n` +
-                              `📋 Escort Details:\n` +
-                              `• Name: ${p.name}\n` +
-                              `• City: ${p.city || (p as any).location || "India"}\n` +
-                              (rateStr ? `• Rate: ${rateStr}\n` : "") +
-                              `• Profile: ${profileUrl}\n\n` +
+                              `ðŸ“‹ Escort Details:\n` +
+                              `â€¢ Name: ${p.name}\n` +
+                              `â€¢ City: ${p.city || (p as any).location || "India"}\n` +
+                              (rateStr ? `â€¢ Rate: ${rateStr}\n` : "") +
+                              `â€¢ Profile: ${profileUrl}\n\n` +
                               `Please let me know your availability.`
                             );
                             window.open(`https://wa.me/${cleanWp}?text=${text}`, '_blank');
@@ -352,15 +352,15 @@ export default function HomeClient() {
                             const profileUrl = typeof window !== "undefined" 
                               ? `${window.location.origin}${getProfileUrl(p)}`
                               : `https://mycityqueen.com${getProfileUrl(p)}`;
-                            const rateStr = (p as any).rate || ((p as any).price ? `₹${(p as any).price} / hr` : "");
+                            const rateStr = (p as any).rate || ((p as any).price ? `â‚¹${(p as any).price} / hr` : "");
                             const text = encodeURIComponent(
                               `Hi ${p.name},\n` +
                               `I want to book your escort service on MyCityQueen.\n\n` +
-                              `📋 Escort Details:\n` +
-                              `• Name: ${p.name}\n` +
-                              `• City: ${p.city || (p as any).location || "India"}\n` +
-                              (rateStr ? `• Rate: ${rateStr}\n` : "") +
-                              `• Profile: ${profileUrl}\n\n` +
+                              `ðŸ“‹ Escort Details:\n` +
+                              `â€¢ Name: ${p.name}\n` +
+                              `â€¢ City: ${p.city || (p as any).location || "India"}\n` +
+                              (rateStr ? `â€¢ Rate: ${rateStr}\n` : "") +
+                              `â€¢ Profile: ${profileUrl}\n\n` +
                               `Please let me know your availability.`
                             );
                             window.open(`https://wa.me/${cleanWp}?text=${text}`, '_blank');
@@ -377,110 +377,13 @@ export default function HomeClient() {
             </section>
           )}
 
-          {/* Section 4: Category Cards */}
-          {cms?.categories?.enabled !== false && (
-            <section className="w-full border-t border-slate-800/60 bg-[#030614] py-16 lg:py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="text-center max-w-2xl mx-auto mb-14">
-                  <span className="text-[11px] font-black uppercase tracking-widest text-rose-400 bg-rose-500/10 px-4 py-1.5 rounded-full border border-rose-500/20 inline-block">
-                    🔥 {cms?.categories?.badge || "Browse By Category"}
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-4 tracking-tight">
-                    {cms?.categories?.title || "Find Escorts by Category"}
-                  </h2>
-                  <p className="text-[14px] sm:text-[16px] text-slate-400 mt-3 font-medium">
-                    {cms?.categories?.subtitle || "Select a category and your city to browse verified listings"}
-                  </p>
-                </div>
-
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {(cms?.categories?.categories || []).map((cat) => {
-                    const catLower = cat.label.toLowerCase();
-                    const liveCount = profiles.filter((p) => {
-                      if (p.status && p.status !== "APPROVED") return false;
-                      const tags = (p.tags || []).map((t) => String(t).toLowerCase());
-                      const category = (p.category || "").toLowerCase();
-                      return tags.some((t) => t.includes(catLower) || catLower.includes(t)) || category.includes(catLower);
-                    }).length;
-
-                    return (
-                      <div key={cat.label} className="group flex flex-col">
-                        {/* Card */}
-                        <Link
-                          href={`/escorts-service/${slugifyPath(cat.label)}`}
-                          className="relative rounded-2xl overflow-hidden block"
-                          style={{ aspectRatio: "16/10" }}
-                        >
-                          {/* Background photo */}
-                          <img
-                            src={cat.image || "/images/cat-call-girls.jpg"}
-                            alt={cat.label}
-                            className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                          />
-
-                          {/* Dark overlay gradients */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20" />
-                          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
-
-
-                          {/* Bottom section: name + listings + arrow */}
-                          <div className="absolute bottom-0 left-0 right-0 px-4 pb-4 flex items-end justify-between">
-                            <div>
-                              <h3 className="text-[22px] font-black text-white leading-tight drop-shadow-lg">
-                                {cat.label}
-                              </h3>
-                              {liveCount > 0 ? (
-                                <span className="text-[13px] font-bold text-amber-400 mt-0.5 block drop-shadow">
-                                  {liveCount} Live Listing{liveCount !== 1 ? "s" : ""}
-                                </span>
-                              ) : (
-                                <span className="text-[13px] font-bold text-rose-300/90 mt-0.5 block drop-shadow">
-                                  Verified Companions
-                                </span>
-                              )}
-                            </div>
-
-                            {/* Arrow button */}
-                            <span className="flex items-center justify-center w-9 h-9 rounded-full bg-rose-600 group-hover:bg-rose-500 text-white font-bold text-base shadow-lg transition-all duration-300 group-hover:scale-110 flex-shrink-0 mb-1">
-                              →
-                            </span>
-                          </div>
-                        </Link>
-
-                        {/* Below card: city tags */}
-                        {cat.cities && cat.cities.length > 0 && (
-                          <div className="mt-3 px-1">
-                            <p className="text-[11px] text-slate-400 mb-2 font-medium">
-                              Browse verified {cat.label} companions in top locations:
-                            </p>
-                            <div className="flex flex-wrap gap-1.5">
-                              {cat.cities.slice(0, 5).map((city) => (
-                                <Link
-                                  key={city}
-                                  href={`/escorts-service/${slugifyPath(city)}/${slugifyPath(cat.label)}`}
-                                  className="text-[11px] font-semibold text-slate-300 border border-slate-600 hover:border-rose-500/60 hover:text-white px-2.5 py-1 rounded-full transition-colors duration-200 bg-slate-900/60"
-                                >
-                                  {city}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-          )}
-
           {/* Section 5: Top Cities */}
           {cms?.topCities?.enabled !== false && (
             <section className="w-full border-t border-slate-800/80 bg-[#070b1a] py-16 lg:py-24">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-14">
                   <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/20 inline-block">
-                    📍 {cms?.topCities?.badge || "Pan-India Escort Network"}
+                    ðŸ“ {cms?.topCities?.badge || "Pan-India Escort Network"}
                   </span>
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-4 tracking-tight">
                     {cms?.topCities?.title || "Browse Escorts By City"}
@@ -551,11 +454,108 @@ export default function HomeClient() {
                             </p>
 
                             <span className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-[11px] uppercase tracking-widest transition-colors block text-center shadow-lg">
-                              View {pureCityName} Escorts →
+                              View {pureCityName} Escorts â†’
                             </span>
                           </div>
                         </div>
                       </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Section 4: Category Cards */}
+          {cms?.categories?.enabled !== false && (
+            <section className="w-full border-t border-slate-800/60 bg-[#030614] py-16 lg:py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="text-center max-w-2xl mx-auto mb-14">
+                  <span className="text-[11px] font-black uppercase tracking-widest text-rose-400 bg-rose-500/10 px-4 py-1.5 rounded-full border border-rose-500/20 inline-block">
+                    ðŸ”¥ {cms?.categories?.badge || "Browse By Category"}
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-4 tracking-tight">
+                    {cms?.categories?.title || "Find Escorts by Category"}
+                  </h2>
+                  <p className="text-[14px] sm:text-[16px] text-slate-400 mt-3 font-medium">
+                    {cms?.categories?.subtitle || "Select a category and your city to browse verified listings"}
+                  </p>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {(cms?.categories?.categories || []).map((cat) => {
+                    const catLower = cat.label.toLowerCase();
+                    const liveCount = profiles.filter((p) => {
+                      if (p.status && p.status !== "APPROVED") return false;
+                      const tags = (p.tags || []).map((t) => String(t).toLowerCase());
+                      const category = (p.category || "").toLowerCase();
+                      return tags.some((t) => t.includes(catLower) || catLower.includes(t)) || category.includes(catLower);
+                    }).length;
+
+                    return (
+                      <div key={cat.label} className="group flex flex-col">
+                        {/* Card */}
+                        <Link
+                          href={`/escorts-service/${slugifyPath(cat.label)}`}
+                          className="relative rounded-2xl overflow-hidden block"
+                          style={{ aspectRatio: "16/10" }}
+                        >
+                          {/* Background photo */}
+                          <img
+                            src={cat.image || "/images/cat-call-girls.jpg"}
+                            alt={cat.label}
+                            className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                          />
+
+                          {/* Dark overlay gradients */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20" />
+                          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
+
+
+                          {/* Bottom section: name + listings + arrow */}
+                          <div className="absolute bottom-0 left-0 right-0 px-4 pb-4 flex items-end justify-between">
+                            <div>
+                              <h3 className="text-[22px] font-black text-white leading-tight drop-shadow-lg">
+                                {cat.label}
+                              </h3>
+                              {liveCount > 0 ? (
+                                <span className="text-[13px] font-bold text-amber-400 mt-0.5 block drop-shadow">
+                                  {liveCount} Live Listing{liveCount !== 1 ? "s" : ""}
+                                </span>
+                              ) : (
+                                <span className="text-[13px] font-bold text-rose-300/90 mt-0.5 block drop-shadow">
+                                  Verified Companions
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Arrow button */}
+                            <span className="flex items-center justify-center w-9 h-9 rounded-full bg-rose-600 group-hover:bg-rose-500 text-white font-bold text-base shadow-lg transition-all duration-300 group-hover:scale-110 flex-shrink-0 mb-1">
+                              â†’
+                            </span>
+                          </div>
+                        </Link>
+
+                        {/* Below card: city tags */}
+                        {cat.cities && cat.cities.length > 0 && (
+                          <div className="mt-3 px-1">
+                            <p className="text-[11px] text-slate-400 mb-2 font-medium">
+                              Browse verified {cat.label} companions in top locations:
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {cat.cities.slice(0, 5).map((city) => (
+                                <Link
+                                  key={city}
+                                  href={`/escorts-service/${slugifyPath(city)}/${slugifyPath(cat.label)}`}
+                                  className="text-[11px] font-semibold text-slate-300 border border-slate-600 hover:border-rose-500/60 hover:text-white px-2.5 py-1 rounded-full transition-colors duration-200 bg-slate-900/60"
+                                >
+                                  {city}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
