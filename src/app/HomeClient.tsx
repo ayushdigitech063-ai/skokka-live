@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -98,7 +98,7 @@ export default function HomeClient() {
 
             <div className="relative z-10 w-full max-w-4xl mx-auto space-y-4 sm:space-y-7 flex flex-col items-center px-2 sm:px-4 backdrop-blur-[2px] sm:backdrop-blur-none bg-[#030614]/40 sm:bg-transparent p-3 sm:p-0 rounded-3xl border border-white/5 sm:border-none">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-950/70 px-3 py-1.5 sm:px-5 sm:py-2 text-[9px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-200 backdrop-blur-md shadow-lg shadow-rose-900/30 hover:border-rose-400/60 transition-colors text-center max-w-[95vw]">
-                <span className="text-amber-400 animate-pulse shrink-0">âœ¨</span>
+                <span className="text-amber-400 animate-pulse shrink-0">✨</span>
                 <span className="truncate">{cms?.hero?.badgeText || "100% VERIFIED INDEPENDENT MODELS & ESCORT DIRECTORY"}</span>
               </div>
 
@@ -231,17 +231,7 @@ export default function HomeClient() {
                             const profileUrl = typeof window !== "undefined" 
                               ? `${window.location.origin}${getProfileUrl(p)}`
                               : `https://mycityqueen.com${getProfileUrl(p)}`;
-                            const rateStr = (p as any).rate || ((p as any).price ? `â‚¹${(p as any).price} / hr` : "");
-                            const text = encodeURIComponent(
-                              `Hi ${p.name},\n` +
-                              `I want to book your escort service on MyCityQueen.\n\n` +
-                              `ðŸ“‹ Escort Details:\n` +
-                              `â€¢ Name: ${p.name}\n` +
-                              `â€¢ City: ${p.city || (p as any).location || "India"}\n` +
-                              (rateStr ? `â€¢ Rate: ${rateStr}\n` : "") +
-                              `â€¢ Profile: ${profileUrl}\n\n` +
-                              `Please let me know your availability.`
-                            );
+                            const text = encodeURIComponent(`Hi ${p.name}, I want this service on MyCityQueen:\n${profileUrl}`);
                             window.open(`https://wa.me/${cleanWp}?text=${text}`, '_blank');
                           }}
                           className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-[12px] uppercase tracking-wider transition-all shadow-md shadow-emerald-900/30 flex items-center justify-center gap-1.5 text-center cursor-pointer"
@@ -352,17 +342,7 @@ export default function HomeClient() {
                             const profileUrl = typeof window !== "undefined" 
                               ? `${window.location.origin}${getProfileUrl(p)}`
                               : `https://mycityqueen.com${getProfileUrl(p)}`;
-                            const rateStr = (p as any).rate || ((p as any).price ? `â‚¹${(p as any).price} / hr` : "");
-                            const text = encodeURIComponent(
-                              `Hi ${p.name},\n` +
-                              `I want to book your escort service on MyCityQueen.\n\n` +
-                              `ðŸ“‹ Escort Details:\n` +
-                              `â€¢ Name: ${p.name}\n` +
-                              `â€¢ City: ${p.city || (p as any).location || "India"}\n` +
-                              (rateStr ? `â€¢ Rate: ${rateStr}\n` : "") +
-                              `â€¢ Profile: ${profileUrl}\n\n` +
-                              `Please let me know your availability.`
-                            );
+                            const text = encodeURIComponent(`Hi ${p.name}, I want this VIP service on MyCityQueen:\n${profileUrl}`);
                             window.open(`https://wa.me/${cleanWp}?text=${text}`, '_blank');
                           }}
                           className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-black text-[12px] uppercase tracking-wider transition-all shadow-md shadow-amber-900/30 flex items-center justify-center gap-1.5 text-center cursor-pointer"
@@ -383,7 +363,7 @@ export default function HomeClient() {
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-14">
                   <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/20 inline-block">
-                    ðŸ“ {cms?.topCities?.badge || "Pan-India Escort Network"}
+                    📍 {cms?.topCities?.badge || "Pan-India Escort Network"}
                   </span>
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-4 tracking-tight">
                     {cms?.topCities?.title || "Browse Escorts By City"}
@@ -439,22 +419,16 @@ export default function HomeClient() {
                           
                           {/* Hidden content that slides up on hover */}
                           <div className="max-h-0 overflow-hidden opacity-0 group-hover:max-h-48 group-hover:opacity-100 group-hover:mt-3 transition-all duration-500 ease-in-out">
-                            {liveCount > 0 ? (
-                              <span className="text-[13px] font-bold text-amber-400 block drop-shadow-md mb-2">
-                                {liveCount} Live Listing{liveCount !== 1 ? "s" : ""}
-                              </span>
-                            ) : (
-                              <span className="text-[13px] font-bold text-rose-300/90 block drop-shadow-md mb-2">
-                                Verified Directory
-                              </span>
-                            )}
+                            <span className="text-[13px] font-bold text-amber-400 block drop-shadow-md mb-2">
+                              {liveCount} Live Listing{liveCount !== 1 ? "s" : ""}
+                            </span>
                             
                             <p className="text-[12px] text-slate-300 leading-relaxed drop-shadow-md mb-4">
                               Verified independent escorts &amp; high class companions in {pureCityName}.
                             </p>
 
                             <span className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-[11px] uppercase tracking-widest transition-colors block text-center shadow-lg">
-                              View {pureCityName} Escorts â†’
+                              View {pureCityName} Escorts →
                             </span>
                           </div>
                         </div>
@@ -472,7 +446,7 @@ export default function HomeClient() {
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-14">
                   <span className="text-[11px] font-black uppercase tracking-widest text-rose-400 bg-rose-500/10 px-4 py-1.5 rounded-full border border-rose-500/20 inline-block">
-                    ðŸ”¥ {cms?.categories?.badge || "Browse By Category"}
+                    🔥 {cms?.categories?.badge || "Browse By Category"}
                   </span>
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-4 tracking-tight">
                     {cms?.categories?.title || "Find Escorts by Category"}
@@ -518,20 +492,14 @@ export default function HomeClient() {
                               <h3 className="text-[22px] font-black text-white leading-tight drop-shadow-lg">
                                 {cat.label}
                               </h3>
-                              {liveCount > 0 ? (
-                                <span className="text-[13px] font-bold text-amber-400 mt-0.5 block drop-shadow">
-                                  {liveCount} Live Listing{liveCount !== 1 ? "s" : ""}
-                                </span>
-                              ) : (
-                                <span className="text-[13px] font-bold text-rose-300/90 mt-0.5 block drop-shadow">
-                                  Verified Companions
-                                </span>
-                              )}
+                              <span className="text-[13px] font-bold text-amber-400 mt-0.5 block drop-shadow">
+                                {liveCount} Live Listing{liveCount !== 1 ? "s" : ""}
+                              </span>
                             </div>
 
                             {/* Arrow button */}
                             <span className="flex items-center justify-center w-9 h-9 rounded-full bg-rose-600 group-hover:bg-rose-500 text-white font-bold text-base shadow-lg transition-all duration-300 group-hover:scale-110 flex-shrink-0 mb-1">
-                              â†’
+                              →
                             </span>
                           </div>
                         </Link>
