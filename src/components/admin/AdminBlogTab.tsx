@@ -41,9 +41,7 @@ export interface BlogItem {
   updatedAt: string;
 }
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000")
-  .replace(/\/api\/?$/, "")
-  .replace(/\/$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
 
 const slugify = (text: string) =>
   text
@@ -87,7 +85,7 @@ export default function AdminBlogTab() {
   const fetchBlogs = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/api/blogs?all=true`);
+      const res = await fetch(`${API_BASE}/blogs?all=true`);
       const json = await res.json();
       if (json.success) {
         setBlogs(json.data || []);
@@ -158,7 +156,7 @@ export default function AdminBlogTab() {
         reader.onerror = () => reject(new Error("Failed to read file"));
         reader.readAsDataURL(file);
       });
-      const res = await fetch(`${API_BASE}/api/blogs/upload`, {
+      const res = await fetch(`${API_BASE}/blogs/upload`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ filename: file.name, data: dataUrl }),
@@ -186,7 +184,7 @@ export default function AdminBlogTab() {
     setSaving(true);
     setErrorMsg("");
     try {
-      const url = editingId ? `${API_BASE}/api/blogs/${editingId}` : `${API_BASE}/api/blogs`;
+      const url = editingId ? `${API_BASE}/blogs/${editingId}` : `${API_BASE}/blogs`;
       const method = editingId ? "PUT" : "POST";
       const res = await fetch(url, {
         method,
@@ -210,7 +208,7 @@ export default function AdminBlogTab() {
   const handleDelete = async (id: string, title: string) => {
     if (!confirm(`Delete blog "${title}"? This action cannot be undone.`)) return;
     try {
-      const res = await fetch(`${API_BASE}/api/blogs/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API_BASE}/blogs/${id}`, { method: "DELETE" });
       const json = await res.json();
       if (json.success) {
         setBlogs((prev) => prev.filter((b) => b._id !== id));

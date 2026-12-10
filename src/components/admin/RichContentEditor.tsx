@@ -57,9 +57,7 @@ export function RichContentEditor({
             input.onchange = async () => {
               const file = input.files?.[0];
               if (!file) return;
-              const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000")
-                .replace(/\/api\/?$/, "")
-                .replace(/\/$/, "");
+              const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
               try {
                 const dataUrl = await new Promise<string>((resolve, reject) => {
                   const reader = new FileReader();
@@ -67,7 +65,7 @@ export function RichContentEditor({
                   reader.onerror = () => reject(new Error("Failed to read file"));
                   reader.readAsDataURL(file);
                 });
-                const res = await fetch(`${apiBase}/api/blogs/upload`, {
+                const res = await fetch(`${apiBase}/blogs/upload`, {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({ filename: file.name, data: dataUrl }),
