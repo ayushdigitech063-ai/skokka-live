@@ -57,7 +57,9 @@ export function RichContentEditor({
             input.onchange = async () => {
               const file = input.files?.[0];
               if (!file) return;
-              const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+              const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000")
+                .replace(/\/api\/?$/, "")
+                .replace(/\/$/, "");
               try {
                 const dataUrl = await new Promise<string>((resolve, reject) => {
                   const reader = new FileReader();

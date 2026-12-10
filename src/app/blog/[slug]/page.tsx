@@ -6,7 +6,9 @@ import { HeaderNavbar } from "@/components/HeaderNavbar";
 import { Footer } from "@/components/Footer";
 import { ArrowLeft, Calendar, Clock, User, Tag } from "lucide-react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000")
+  .replace(/\/api\/?$/, "")
+  .replace(/\/$/, "");
 
 async function getBlog(slug: string) {
   try {
