@@ -34,17 +34,50 @@ export function RichContentEditor({
 }: RichContentEditorProps) {
   const [mode, setMode] = useState<"visual" | "html" | "preview">("visual");
 
-  // Quill full-featured SEO toolbar modules: Headers restricted to H2, H3, H4 (H1 disabled for SEO guidelines)
+  // Quill full-featured toolbar modules: H1-H4, formatting, lists, blockquote, code-block, link, and image upload
   const modules = useMemo(
     () => ({
-      toolbar: [
-        [{ header: [2, 3, 4, false] }],
-        ["bold", "italic", "underline", "strike"],
-        [{ color: [] }, { background: [] }], // Text Color and Highlight Color
-        [{ list: "ordered" }, { list: "bullet" }],
-        [{ align: [] }],
-        ["link", "clean"],
-      ],
+      toolbar: {
+        container: [
+          [{ header: [1, 2, 3, 4, false] }],
+          ["bold", "italic", "underline", "strike"],
+          [{ color: [] }, { background: [] }],
+          [{ list: "ordered" }, { list: "bullet" }],
+          [{ align: [] }],
+          ["blockquote", "code-block"],
+          ["link", "image", "clean"],
+        ],
+        handlers: {
+          image: function (this: any) {
+            const quill = this.quill;
+            const input = document.createElement("input");
+            input.setAttribute("type", "file");
+            input.setAttribute("accept", "image/*");
+            input.click();
+            input.onchange = async () => {
+              const file = input.files?.[0];
+              if (!file) return;
+              const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+              const fd = new FormData();
+              fd.append("image", file);
+              try {
+                const res = await fetch(`${apiBase}/api/blogs/upload`, {
+                  method: "POST",
+                  body: fd,
+                });
+                const json = await res.json();
+                if (json.success && json.url) {
+                  const fullUrl = json.url.startsWith("http") ? json.url : `${apiBase}${json.url}`;
+                  const range = quill.getSelection(true);
+                  quill.insertEmbed(range ? range.index : 0, "image", fullUrl);
+                }
+              } catch (err) {
+                console.error("Editor image upload failed:", err);
+              }
+            };
+          },
+        },
+      },
     }),
     []
   );
@@ -59,7 +92,10 @@ export function RichContentEditor({
     "background",
     "list",
     "align",
+    "blockquote",
+    "code-block",
     "link",
+    "image",
   ];
 
   const insertToken = (token: string) => {
