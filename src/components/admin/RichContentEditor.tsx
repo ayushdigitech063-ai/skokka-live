@@ -58,12 +58,17 @@ export function RichContentEditor({
               const file = input.files?.[0];
               if (!file) return;
               const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-              const fd = new FormData();
-              fd.append("image", file);
               try {
+                const dataUrl = await new Promise<string>((resolve, reject) => {
+                  const reader = new FileReader();
+                  reader.onload = () => resolve(String(reader.result || ""));
+                  reader.onerror = () => reject(new Error("Failed to read file"));
+                  reader.readAsDataURL(file);
+                });
                 const res = await fetch(`${apiBase}/api/blogs/upload`, {
                   method: "POST",
-                  body: fd,
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ filename: file.name, data: dataUrl }),
                 });
                 const json = await res.json();
                 if (json.success && json.url) {
