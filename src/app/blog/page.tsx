@@ -17,6 +17,7 @@ interface BlogPost {
   author: string;
   readTime: string;
   featured: boolean;
+  publishedAt?: string;
   createdAt: string;
 }
 
@@ -162,7 +163,7 @@ export default function BlogListPage() {
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="h-3.5 w-3.5 text-rose-400" />
-                        {new Date(featuredBlog.createdAt).toLocaleDateString()}
+                        {new Date(featuredBlog.publishedAt || featuredBlog.createdAt).toLocaleDateString()}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5 text-rose-400" />
@@ -210,7 +211,7 @@ export default function BlogListPage() {
                       </div>
                       <div className="p-5 flex-1 flex flex-col">
                         <div className="flex items-center gap-3 text-[11px] text-slate-400 mb-2">
-                          <span>{new Date(blog.createdAt).toLocaleDateString()}</span>
+                          <span>{new Date(blog.publishedAt || blog.createdAt).toLocaleDateString()}</span>
                           <span>•</span>
                           <span>{blog.readTime}</span>
                         </div>

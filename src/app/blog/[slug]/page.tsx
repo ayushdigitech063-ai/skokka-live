@@ -91,7 +91,7 @@ export default async function BlogDetailPage({
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
               <Calendar className="h-3.5 w-3.5 text-rose-400" />
-              {new Date(blog.createdAt).toLocaleDateString()}
+              {new Date(blog.publishedAt || blog.createdAt).toLocaleDateString()}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
               <Clock className="h-3.5 w-3.5 text-rose-400" />

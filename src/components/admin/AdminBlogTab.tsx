@@ -29,6 +29,7 @@ export interface BlogItem {
   tags: string[];
   author: string;
   readTime: string;
+  publishedAt?: string;
   status: "published" | "draft";
   featured: boolean;
   views: number;
@@ -60,6 +61,7 @@ const emptyForm = {
   tags: "",
   author: "Admin",
   readTime: "3 min read",
+  publishedAt: new Date().toISOString().slice(0, 10),
   status: "published" as "published" | "draft",
   featured: false,
   seoTitle: "",
@@ -122,6 +124,7 @@ export default function AdminBlogTab() {
       tags: Array.isArray(blog.tags) ? blog.tags.join(", ") : "",
       author: blog.author || "Admin",
       readTime: blog.readTime || "3 min read",
+      publishedAt: (blog.publishedAt || blog.createdAt || new Date().toISOString()).slice(0, 10),
       status: blog.status || "published",
       featured: Boolean(blog.featured),
       seoTitle: blog.seoTitle || "",
@@ -511,6 +514,17 @@ export default function AdminBlogTab() {
                         value={form.readTime}
                         onChange={(e) => setForm((p) => ({ ...p, readTime: e.target.value }))}
                         placeholder="3 min read"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-rose-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                        Publish Date
+                      </label>
+                      <input
+                        type="date"
+                        value={form.publishedAt}
+                        onChange={(e) => setForm((p) => ({ ...p, publishedAt: e.target.value }))}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-rose-500"
                       />
                     </div>
