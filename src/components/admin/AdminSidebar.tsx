@@ -19,6 +19,7 @@ import {
   Award,
   CreditCard,
   Globe,
+  FileText,
 } from "lucide-react";
 import { AdminUserData } from "./AdminLoginForm";
 
@@ -45,6 +46,7 @@ export type AdminTab =
   | "wallet"
   | "coupon"
   | "inquiries"
+  | "blogs"
   | "settings";
 
 interface AdminSidebarProps {
@@ -334,6 +336,32 @@ export function AdminSidebar({
               {!collapsed && (
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
                   MESSAGES
+                </span>
+              )}
+            </button>
+
+            {/* 3.7. BLOG MANAGEMENT */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("blogs");
+                setSidebarOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl transition group text-xs sm:text-sm font-medium ${
+                activeTab === "blogs"
+                  ? "bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-lg shadow-rose-600/30"
+                  : "text-slate-300 hover:bg-[#0B1437] hover:text-white"
+              }`}
+            >
+              <div className="flex items-center gap-3.5 overflow-hidden">
+                <span className={`shrink-0 ${activeTab === "blogs" ? "text-white" : "text-rose-400"}`}>
+                  <FileText className="h-5 w-5" />
+                </span>
+                {!collapsed && <span className="truncate">Blogs &amp; SEO</span>}
+              </div>
+              {!collapsed && (
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/10 text-rose-300 border border-rose-500/20">
+                  CMS
                 </span>
               )}
             </button>

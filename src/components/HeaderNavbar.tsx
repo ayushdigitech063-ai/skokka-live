@@ -84,6 +84,7 @@ export function HeaderNavbar({ onPostAdClick }: HeaderNavbarProps) {
     { label: "Escorts", href: "/escorts-service" },
     { label: "Cities", href: "/cities" },
     { label: "Categories", href: "/categories" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact Us", href: "/contact" },
   ];
 

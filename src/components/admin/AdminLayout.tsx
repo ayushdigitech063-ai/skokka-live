@@ -18,6 +18,7 @@ import { AdminInquiriesTab } from "./AdminInquiriesTab";
 
 
 import { AdminLocationTab } from "./AdminLocationTab";
+import AdminBlogTab from "./AdminBlogTab";
 
 export function AdminLayout() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
@@ -183,6 +184,7 @@ export function AdminLayout() {
             )}
             {activeTab === "listings" && <AdminListingsTab />}
             {activeTab === "inquiries" && <AdminInquiriesTab />}
+            {activeTab === "blogs" && <AdminBlogTab />}
             {(activeTab === "ads" || activeTab.startsWith("ads_")) && (
               <AdminPaidAdsTab currentUser={currentUser} activeTab={activeTab} />
             )}
