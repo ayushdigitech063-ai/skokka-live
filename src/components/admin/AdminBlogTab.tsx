@@ -33,6 +33,7 @@ export interface BlogItem {
   status: "published" | "draft";
   featured: boolean;
   views: number;
+  faqs?: { question: string; answer: string }[];
   seoTitle: string;
   seoDescription: string;
   seoKeywords: string;
@@ -64,6 +65,7 @@ const emptyForm = {
   publishedAt: new Date().toISOString().slice(0, 10),
   status: "published" as "published" | "draft",
   featured: false,
+  faqs: [] as { question: string; answer: string }[],
   seoTitle: "",
   seoDescription: "",
   seoKeywords: "",
@@ -127,6 +129,9 @@ export default function AdminBlogTab() {
       publishedAt: (blog.publishedAt || blog.createdAt || new Date().toISOString()).slice(0, 10),
       status: blog.status || "published",
       featured: Boolean(blog.featured),
+      faqs: Array.isArray(blog.faqs)
+        ? blog.faqs.map((f) => ({ question: f.question || "", answer: f.answer || "" }))
+        : [],
       seoTitle: blog.seoTitle || "",
       seoDescription: blog.seoDescription || "",
       seoKeywords: blog.seoKeywords || "",
@@ -645,6 +650,94 @@ export default function AdminBlogTab() {
                       value={form.content}
                       onChange={(val: string) => setForm((p) => ({ ...p, content: val }))}
                     />
+                  </div>
+
+                  {/* FAQs Section */}
+                  <div className="pt-4 border-t border-slate-800">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-300">
+                          FAQs (Frequently Asked Questions)
+                        </label>
+                        <p className="text-[11px] text-slate-500">
+                          Add questions & answers shown at the bottom of the blog post.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setForm((p) => ({
+                            ...p,
+                            faqs: [...p.faqs, { question: "", answer: "" }],
+                          }))
+                        }
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold hover:bg-rose-500/25 transition"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        Add FAQ
+                      </button>
+                    </div>
+
+                    {form.faqs.length === 0 ? (
+                      <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-4 text-center text-xs text-slate-500">
+                        No FAQs added yet. Click &quot;Add FAQ&quot; to create one.
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {form.faqs.map((faq, idx) => (
+                          <div
+                            key={idx}
+                            className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-2.5"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-400">
+                                FAQ #{idx + 1}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setForm((p) => ({
+                                    ...p,
+                                    faqs: p.faqs.filter((_, i) => i !== idx),
+                                  }))
+                                }
+                                className="text-xs text-slate-400 hover:text-rose-400 transition"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                            <input
+                              type="text"
+                              value={faq.question}
+                              onChange={(e) =>
+                                setForm((p) => ({
+                                  ...p,
+                                  faqs: p.faqs.map((item, i) =>
+                                    i === idx ? { ...item, question: e.target.value } : item
+                                  ),
+                                }))
+                              }
+                              placeholder="Enter FAQ question..."
+                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-rose-500"
+                            />
+                            <textarea
+                              rows={2}
+                              value={faq.answer}
+                              onChange={(e) =>
+                                setForm((p) => ({
+                                  ...p,
+                                  faqs: p.faqs.map((item, i) =>
+                                    i === idx ? { ...item, answer: e.target.value } : item
+                                  ),
+                                }))
+                              }
+                              placeholder="Enter FAQ answer..."
+                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-rose-500"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ) : (

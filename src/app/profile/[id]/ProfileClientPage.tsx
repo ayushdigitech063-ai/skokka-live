@@ -108,7 +108,15 @@ export default function ProfileClientPage({ params }: { params: Promise<{ id: st
   }, [rawId]);
 
   const galleryList = profile
-    ? Array.from(new Set([profile.photoUrl, ...(profile.gallery || [])].filter(Boolean) as string[]))
+    ? (() => {
+        const seen = new Set<string>();
+        return ([profile.photoUrl, ...(profile.gallery || [])].filter(Boolean) as string[]).filter((url) => {
+          const norm = url.trim().split("?")[0].split("/").pop()?.toLowerCase() || url.trim();
+          if (seen.has(norm)) return false;
+          seen.add(norm);
+          return true;
+        });
+      })()
     : [];
   const galleryCount = galleryList.length;
 

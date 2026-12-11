@@ -121,10 +121,39 @@ export default async function BlogDetailPage({
           )}
 
           {/* Rich Content */}
-          <div
-            className="mt-10 prose prose-invert prose-rose max-w-none prose-headings:font-black prose-a:text-rose-400 prose-img:rounded-2xl text-slate-300 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: blog.content || "" }}
-          />
+          <div className="mt-10 rounded-3xl border border-slate-800/80 bg-slate-900/40 p-6 sm:p-10 shadow-xl">
+            <div
+              className="blog-content"
+              dangerouslySetInnerHTML={{ __html: blog.content || "" }}
+            />
+          </div>
+
+          {/* FAQs */}
+          {Array.isArray(blog.faqs) &&
+            blog.faqs.some((f: { question?: string; answer?: string }) => f.question?.trim() || f.answer?.trim()) && (
+              <section className="mt-12 rounded-3xl border border-slate-800/80 bg-slate-900/40 p-6 sm:p-10 shadow-xl">
+                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-6 pb-3 border-b border-slate-800">
+                  Frequently Asked Questions
+                </h2>
+                <div className="space-y-4">
+                  {blog.faqs
+                    .filter((f: { question?: string; answer?: string }) => f.question?.trim() || f.answer?.trim())
+                    .map((faq: { question: string; answer: string }, idx: number) => (
+                      <div
+                        key={idx}
+                        className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5"
+                      >
+                        <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                          {faq.question}
+                        </h3>
+                        <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                </div>
+              </section>
+            )}
 
           {/* Tags */}
           {Array.isArray(blog.tags) && blog.tags.length > 0 && (
